@@ -917,6 +917,7 @@
     const STORAGE_SPREADS_KEY = 'tarot_light_spreads_v4';
     const STORAGE_HISTORY_KEY = 'tarot_light_history_v4';
     const STORAGE_PREFS_KEY   = 'tarot_light_prefs_v4';
+    const HISTORY_RETENTION_MS = 3 * 24 * 60 * 60 * 1000; // 3 天後自動清空
 
     const BUILTIN_SPREADS = [
       { id: 'single',    name: '單張指引',   layout: 'row',    builtin: true, positions: ['指引'] },
@@ -928,45 +929,42 @@
       { id: 'twelve',    name: '月運十二宮', layout: 'grid',   builtin: true, positions: ['自我', '資源', '溝通', '家庭', '創造', '工作', '關係', '轉變', '信念', '事業', '人際', '內在'] }
     ];
 
-    const SEED_HISTORY = [
-      {
-        id: 'seed_1',
-        createdAt: '2026-12-23 22:18',
-        question: '下個月轉職是否合適？',
-        spreadId: 'three',
-        spreadName: '時間三張',
-        layout: 'row',
-        positions: ['過去', '現在', '未來'],
-        cards: [
-          { cardId: 9,  reversed: false },
-          { cardId: 10, reversed: false },
-          { cardId: 19, reversed: false }
-        ],
-        note: '前期已沉澱許久，目前正好來到轉折契機。'
-      },
-      {
-        id: 'seed_2',
-        createdAt: '2026-12-20 14:05',
-        question: '近期與對方的相處為何略顯停滯？',
-        spreadId: 'situation',
-        spreadName: '情境三張',
-        layout: 'row',
-        positions: ['情況', '行動', '結果'],
-        cards: [
-          { cardId: 18, reversed: true },
-          { cardId: 37, reversed: false },
-          { cardId: 17, reversed: false }
-        ],
-        note: ''
-      }
-    ];
-
     function loadJSON(key, fallback) {
       try { const raw = localStorage.getItem(key); if (raw) return JSON.parse(raw); } catch (_) {}
       return fallback;
     }
     function saveJSON(key, val) {
       try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+    }
+
+    function parseRecordTimestamp(rec) {
+      if (rec && typeof rec.createdAtMs === 'number' && Number.isFinite(rec.createdAtMs)) {
+        return rec.createdAtMs;
+      }
+      if (rec && typeof rec.createdAt === 'string') {
+        const m = rec.createdAt.match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
+        if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5])).getTime();
+      }
+      if (rec && typeof rec.id === 'string') {
+        const m = rec.id.match(/^rec_(\d{10,})$/);
+        if (m) return Number(m[1]);
+      }
+      return 0;
+    }
+
+    function pruneHistoryList(list) {
+      if (!Array.isArray(list)) return [];
+      const cutoff = Date.now() - HISTORY_RETENTION_MS;
+      return list.filter(rec => parseRecordTimestamp(rec) >= cutoff);
+    }
+
+    function loadInitialHistory() {
+      const raw = loadJSON(STORAGE_HISTORY_KEY, []);
+      const pruned = pruneHistoryList(raw);
+      if (pruned.length !== raw.length) {
+        saveJSON(STORAGE_HISTORY_KEY, pruned);
+      }
+      return pruned;
     }
 
     const prefs = loadJSON(STORAGE_PREFS_KEY, { spreadId: 'three', exportFmt: 'markdown', includePrompt: true, theme: 'light' });
@@ -988,7 +986,7 @@
           positions: ['本週亮點', '內在阻礙', '關鍵學習', '下週焦點']
         }
       ]),
-      history: loadJSON(STORAGE_HISTORY_KEY, SEED_HISTORY),
+      history: loadInitialHistory(),
       historySearch: '',
 
       deck: [],
@@ -1081,12 +1079,16 @@
       state.step = 'draw';
       document.getElementById('appScroll').scrollTop = 0;
       renderScreen();
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
     }
+
+    function syncPrunedHistory() {
+      const pruned = pruneHistoryList(state.history);
+      if (pruned.length !== state.history.length) {
+        state.history = pruned;
+        saveJSON(STORAGE_HISTORY_KEY, state.history);
+        return true;
+      }
+      return false;
     }
 
     function updateDrawUIInPlace() {
@@ -1231,10 +1233,12 @@
       state.revealViewMode = 'visual';
       state.copied = false;
 
-      const recId = 'rec_' + Date.now();
+      const nowMs = Date.now();
+      const recId = 'rec_' + nowMs;
       const newRecord = {
         id: recId,
         createdAt: state.revealTimestamp,
+        createdAtMs: nowMs,
         question: state.question.trim(),
         spreadId: spread.id,
         spreadName: spread.name,
@@ -1244,7 +1248,7 @@
         note: ''
       };
       state.currentRecordId = recId;
-      state.history = [newRecord, ...state.history];
+      state.history = pruneHistoryList([newRecord, ...state.history]);
       saveJSON(STORAGE_HISTORY_KEY, state.history);
 
       document.getElementById('appScroll').scrollTop = 0;
@@ -1760,7 +1764,10 @@
             <div class="sheet-panel">
               <div class="sheet-handle"></div>
               <div class="px-5 pt-1 pb-3 flex items-center justify-between" style="border-bottom:1px solid var(--line);">
-                <h3 class="text-[16px] font-semibold t-ink m-0">抽牌紀錄</h3>
+                <div>
+                  <h3 class="text-[16px] font-semibold t-ink m-0">抽牌紀錄</h3>
+                  <div class="text-[11px] t-muted mt-0.5">僅保留 3 天，逾期自動清除</div>
+                </div>
                 <button type="button" data-action="close-sheet" class="btn-pill">關閉</button>
               </div>
               <div class="px-4 py-3 overflow-y-auto no-scrollbar space-y-3">
@@ -2166,6 +2173,7 @@
         }
 
         case 'open-history-sheet':
+          syncPrunedHistory();
           state.historySearch = '';
           state.sheet = { type: 'history' };
           renderBottomSheet();
@@ -2329,6 +2337,22 @@
     updateClock();
     setInterval(updateClock, 30000);
     renderScreen();
+
+    // Auto-clear records older than 3 days when iPhone app resumes from background
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && syncPrunedHistory()) {
+        if (state.sheet?.type === 'history' || state.sheet?.type === 'historyDetail') {
+          renderBottomSheet();
+        }
+      }
+    });
+    setInterval(syncPrunedHistory, 60 * 60 * 1000);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
