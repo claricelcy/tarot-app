@@ -158,23 +158,6 @@
     .pointer-events-none { pointer-events: none; }
     .resize-none { resize: none; }
 
-    /* Native iPhone 14 Pro Safe Areas when opened on phone or installed to Home Screen */
-    @media (max-width: 440px), (display-mode: standalone) {
-      .stage { padding: 0; }
-      .phone-frame {
-        width: 100vw;
-        height: 100dvh;
-        max-width: 100vw;
-        aspect-ratio: auto;
-        border-radius: 0;
-        box-shadow: none;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-      .ios-status-bar { display: none !important; }
-      .ios-home-bar { display: none !important; }
-    }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     textarea, input { scrollbar-width: none; }
     textarea::-webkit-scrollbar { display: none; }
@@ -291,7 +274,7 @@
       color-scheme: dark;
     }
 
-    @media (max-width: 440px) {
+    @media (max-width: 440px), (display-mode: standalone) {
       .stage { padding: 0; }
       .phone-frame {
         width: 100vw;
@@ -300,9 +283,12 @@
         aspect-ratio: auto;
         border-radius: 0;
         box-shadow: none;
+        background: var(--bg);
+        padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
       }
       .ios-status-bar { display: none !important; }
-      .ios-home-bar { padding-bottom: 6px !important; }
+      .ios-home-bar { display: none !important; }
     }
 
     /* iOS Status Bar */
@@ -1035,8 +1021,11 @@
       document.getElementById('phoneFrame').setAttribute('data-theme', state.theme);
       const isDark = state.theme === 'dark';
       const meta = document.getElementById('themeColorMeta');
-      if (meta) meta.setAttribute('content', isDark ? '#0A0A0C' : '#F6F5F0');
-      document.body.style.background = isDark ? '#141417' : '#EAE8E2';
+      const canvas = isDark ? '#0A0A0C' : '#F6F5F0';
+      if (meta) meta.setAttribute('content', canvas);
+      const isMobile = window.innerWidth <= 440 || window.matchMedia('(display-mode: standalone)').matches;
+      document.documentElement.style.background = isMobile ? canvas : (isDark ? '#141417' : '#EAE8E2');
+      document.body.style.background = isMobile ? canvas : (isDark ? '#141417' : '#EAE8E2');
     }
 
     function formatNow() {

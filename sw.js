@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tarot-pwa-v1';
+const CACHE_NAME = 'tarot-pwa-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -26,16 +26,33 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-      return fetch(event.request).then(resp => {
-        if (resp && resp.status === 200 && resp.type === 'basic') {
+  const req = event.request;
+  const isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
+
+  // Network-first for HTML so updates reach iPhone immediately; cache-first for static cards/icons
+  if (isNav) {
+    event.respondWith(
+      fetch(req).then(resp => {
+        if (resp && resp.status === 200) {
           const clone = resp.clone();
-          caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
+          caches.open(CACHE_NAME).then(c => c.put(req, clone));
         }
         return resp;
-      }).catch(() => caches.match('./index.html'));
+      }).catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then(cached => {
+      if (cached) return cached;
+      return fetch(req).then(resp => {
+        if (resp && resp.status === 200 && resp.type === 'basic') {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then(c => c.put(req, clone));
+        }
+        return resp;
+      });
     })
   );
 });
