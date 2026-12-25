@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" id="themeColorMeta" content="#F6F5F0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="塔羅抽牌" />
+  <title>塔羅抽牌</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <style>
+
+    /* Self-contained utility classes (zero external CDN dependency) */
+    body { background: #EAE8E2; color: #18181B; -webkit-font-smoothing: antialiased; }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gap-1 { gap: 4px; }
+    .gap-1\.5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-2\.5 { gap: 10px; }
+    .gap-3 { gap: 12px; }
+    .gap-3\.5 { gap: 14px; }
+    .gap-5 { gap: 20px; }
+    .space-y-1 > * + * { margin-top: 4px; }
+    .space-y-1\.5 > * + * { margin-top: 6px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .space-y-5 > * + * { margin-top: 20px; }
+    .relative { position: relative; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .w-full { width: 100%; }
+    .w-4 { width: 16px; }
+    .w-6 { width: 24px; }
+    .w-9 { width: 36px; }
+    .w-10 { width: 40px; }
+    .w-12 { width: 48px; }
+    .w-\[186px\] { width: 186px; }
+    .h-8 { height: 32px; }
+    .h-full { height: 100%; }
+    .min-h-full { min-height: 100%; }
+    .min-h-0 { min-height: 0; }
+    .min-w-0 { min-width: 0; }
+    .min-h-\[26px\] { min-height: 26px; }
+    .min-h-\[28px\] { min-height: 28px; }
+    .min-h-\[34px\] { min-height: 34px; }
+    .min-h-\[42px\] { min-height: 42px; }
+    .min-h-\[46px\] { min-height: 46px; }
+    .max-w-\[82px\] { max-width: 82px; }
+    .max-w-\[96px\] { max-width: 96px; }
+    .max-w-\[164px\] { max-width: 164px; }
+    .max-w-\[260px\] { max-width: 260px; }
+    .max-w-\[268px\] { max-width: 268px; }
+    .aspect-\[200\/351\] { aspect-ratio: 200 / 351; }
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .-mx-5 { margin-left: -20px; margin-right: -20px; }
+    .-ml-1\.5 { margin-left: -6px; }
+    .-mr-1\.5 { margin-right: -6px; }
+    .mt-0\.5 { margin-top: 2px; }
+    .mt-1 { margin-top: 4px; }
+    .mb-0 { margin-bottom: 0; }
+    .mb-1 { margin-bottom: 4px; }
+    .p-0 { padding: 0; }
+    .p-1 { padding: 4px; }
+    .p-1\.5 { padding: 6px; }
+    .p-2 { padding: 8px; }
+    .p-2\.5 { padding: 10px; }
+    .p-3 { padding: 12px; }
+    .p-3\.5 { padding: 14px; }
+    .p-4 { padding: 16px; }
+    .p-8 { padding: 32px; }
+    .px-0\.5 { padding-left: 2px; padding-right: 2px; }
+    .px-1 { padding-left: 4px; padding-right: 4px; }
+    .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .px-3 { padding-left: 12px; padding-right: 12px; }
+    .px-3\.5 { padding-left: 14px; padding-right: 14px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .px-5 { padding-left: 20px; padding-right: 20px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
+    .py-3 { padding-top: 12px; padding-bottom: 12px; }
+    .py-3\.5 { padding-top: 14px; padding-bottom: 14px; }
+    .py-4 { padding-top: 16px; padding-bottom: 16px; }
+    .pt-0\.5 { padding-top: 2px; }
+    .pt-1 { padding-top: 4px; }
+    .pt-2 { padding-top: 8px; }
+    .pt-2\.5 { padding-top: 10px; }
+    .pt-3 { padding-top: 12px; }
+    .pb-1 { padding-bottom: 4px; }
+    .pb-3 { padding-bottom: 12px; }
+    .pb-3\.5 { padding-bottom: 14px; }
+    .pb-4 { padding-bottom: 16px; }
+    .pb-5 { padding-bottom: 20px; }
+    .pb-8 { padding-bottom: 32px; }
+    .pb-9 { padding-bottom: 36px; }
+    .pb-10 { padding-bottom: 40px; }
+    .rounded-md { border-radius: 6px; }
+    .rounded-lg { border-radius: 8px; }
+    .rounded-xl { border-radius: 12px; }
+    .rounded-2xl { border-radius: 16px; }
+    .rounded-full { border-radius: 9999px; }
+    .border-0 { border-width: 0; }
+    .bg-transparent { background: transparent; }
+    .shadow-sm { box-shadow: 0 2px 6px rgba(24, 24, 27, 0.10); }
+    .shadow-lg { box-shadow: 0 12px 30px rgba(24, 24, 27, 0.18); }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .text-base { font-size: 16px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-\[11\.5px\] { font-size: 11.5px; }
+    .text-\[12px\] { font-size: 12px; }
+    .text-\[12\.5px\] { font-size: 12.5px; }
+    .text-\[13px\] { font-size: 13px; }
+    .text-\[13\.5px\] { font-size: 13.5px; }
+    .text-\[14px\] { font-size: 14px; }
+    .text-\[14\.5px\] { font-size: 14.5px; }
+    .text-\[16px\] { font-size: 16px; }
+    .text-\[17px\] { font-size: 17px; }
+    .text-\[19px\] { font-size: 19px; }
+    .text-\[20px\] { font-size: 20px; }
+    .text-\[24px\] { font-size: 24px; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cursor-pointer { cursor: pointer; }
+    .pointer-events-none { pointer-events: none; }
+    .resize-none { resize: none; }
+
+    /* Native iPhone 14 Pro Safe Areas when opened on phone or installed to Home Screen */
+    @media (max-width: 440px), (display-mode: standalone) {
+      .stage { padding: 0; }
+      .phone-frame {
+        width: 100vw;
+        height: 100dvh;
+        max-width: 100vw;
+        aspect-ratio: auto;
+        border-radius: 0;
+        box-shadow: none;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .ios-status-bar { display: none !important; }
+      .ios-home-bar { display: none !important; }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    textarea, input { scrollbar-width: none; }
+    textarea::-webkit-scrollbar { display: none; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    .stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    /* Fixed iPhone 14 Pro Ratio: 393 x 852 — Default LIGHT Theme */
+    .phone-frame {
+      --bg: #F6F5F0;
+      --bg-glow: rgba(214, 198, 170, 0.22);
+      --elev-1: #FFFFFF;
+      --elev-2: #F0EEE8;
+      --elev-3: #E6E3DB;
+      --line: rgba(24, 24, 27, 0.08);
+      --line-strong: rgba(24, 24, 27, 0.16);
+      --ink: #18181B;
+      --ink-soft: #3F3F46;
+      --muted: #71717A;
+      --dim: #A1A1AA;
+      --accent: #18181B;
+      --accent-hover: #2E2E33;
+      --accent-ink: #FFFFFF;
+      --warm: #8F7652;
+      --rev: #C9562E;
+      --rev-soft: rgba(201, 86, 46, 0.12);
+      --code-bg: #F2F0EA;
+      --code-ink: #27272A;
+      --sheet-bg: #FAF9F6;
+      --backdrop: rgba(18, 18, 22, 0.44);
+      --card-shadow: 0 2px 10px rgba(24, 24, 27, 0.045);
+      --home-pill: rgba(24, 24, 27, 0.22);
+      --seg-track: rgba(24, 24, 27, 0.06);
+      --seg-thumb: #FFFFFF;
+      --btn-sec-bg: #ECEAE4;
+      --btn-sec-hover: #E3E0D8;
+      --card-back-a: #EDE8DD;
+      --card-back-b: #DFD8C8;
+      --card-back-line: rgba(120, 102, 74, 0.34);
+      --card-back-star: #7D6A4D;
+      --scroll-thumb: rgba(24, 24, 27, 0.18);
+      color-scheme: light;
+
+      height: min(852px, calc(100vh - 28px));
+      aspect-ratio: 393 / 852;
+      max-width: calc(100vw - 24px);
+      background:
+        radial-gradient(95% 40% at 50% 0%, var(--bg-glow), transparent 62%),
+        var(--bg);
+      color: var(--ink);
+      border-radius: 50px;
+      box-shadow:
+        0 0 0 1.5px rgba(120, 115, 108, 0.24),
+        0 0 0 7px #1C1C1E,
+        0 28px 68px rgba(0, 0, 0, 0.28);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      contain: layout style paint;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Optional Dark Theme */
+    .phone-frame[data-theme="dark"] {
+      --bg: #0A0A0C;
+      --bg-glow: rgba(232, 222, 204, 0.055);
+      --elev-1: #141417;
+      --elev-2: #1D1D21;
+      --elev-3: #27272C;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --ink: #F5F5F7;
+      --ink-soft: #D1D1D6;
+      --muted: #8E8E93;
+      --dim: #5C5C62;
+      --accent: #F2EFE9;
+      --accent-hover: #E4DFD6;
+      --accent-ink: #0B0B0D;
+      --warm: #D8C7A8;
+      --rev: #E06D44;
+      --rev-soft: rgba(224, 109, 68, 0.16);
+      --code-bg: #0E0E11;
+      --code-ink: #D1D1D6;
+      --sheet-bg: #161619;
+      --backdrop: rgba(0, 0, 0, 0.7);
+      --card-shadow: none;
+      --home-pill: rgba(255, 255, 255, 0.28);
+      --seg-track: rgba(255, 255, 255, 0.07);
+      --seg-thumb: #2C2C31;
+      --btn-sec-bg: rgba(255, 255, 255, 0.08);
+      --btn-sec-hover: rgba(255, 255, 255, 0.13);
+      --card-back-a: #202025;
+      --card-back-b: #141417;
+      --card-back-line: rgba(242, 239, 233, 0.16);
+      --card-back-star: rgba(242, 239, 233, 0.65);
+      --scroll-thumb: rgba(255, 255, 255, 0.18);
+      color-scheme: dark;
+    }
+
+    @media (max-width: 440px) {
+      .stage { padding: 0; }
+      .phone-frame {
+        width: 100vw;
+        height: 100dvh;
+        max-width: 100vw;
+        aspect-ratio: auto;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .ios-status-bar { display: none !important; }
+      .ios-home-bar { padding-bottom: 6px !important; }
+    }
+
+    /* iOS Status Bar */
+    .ios-status-bar {
+      position: relative;
+      z-index: 20;
+      height: 46px;
+      padding: 12px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 29px;
+      background: #000;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+    }
+    .dynamic-island::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #23334A, #090C12 70%);
+    }
+
+    .app-scroll {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .app-scroll::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    .ios-home-bar {
+      display: flex;
+      justify-content: center;
+      padding: 6px 0 9px;
+      background: transparent;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .ios-home-pill {
+      width: 128px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: var(--home-pill);
+    }
+
+    /* Semantic Surface & Text Utilities */
+    .surface-box {
+      background: var(--elev-1);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--card-shadow);
+    }
+    .t-ink { color: var(--ink); }
+    .t-soft { color: var(--ink-soft); }
+    .t-muted { color: var(--muted); }
+    .t-dim { color: var(--dim); }
+    .t-warm { color: var(--warm); }
+    .t-rev { color: var(--rev); }
+
+    /* Unified Modern Buttons */
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: none;
+      border-radius: 16px;
+      min-height: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary:active:not(:disabled) { transform: scale(0.98); background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: var(--btn-sec-bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-secondary:active:not(:disabled) { transform: scale(0.98); background: var(--btn-sec-hover); }
+    .btn-secondary:disabled { opacity: 0.32; cursor: not-allowed; }
+
+    .btn-pill {
+      background: var(--btn-sec-bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      min-height: 32px;
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+    }
+    .btn-pill:active:not(:disabled) { background: var(--btn-sec-hover); }
+    .btn-pill.solid {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .icon-circle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--btn-sec-bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.14s ease;
+    }
+    .icon-circle-btn:active { background: var(--btn-sec-hover); }
+
+    .btn-text {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 34px;
+      padding: 0 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 0.14s ease, opacity 0.14s ease;
+    }
+    .btn-text:hover:not(:disabled) { color: var(--ink); }
+    .btn-text:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    /* iOS Segmented Control */
+    .ios-seg {
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--seg-track);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .ios-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 7.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .ios-seg-btn.active {
+      background: var(--seg-thumb);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Spread Selection Cards */
+    .spread-card {
+      flex: 0 0 124px;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--elev-1);
+      border: 1.5px solid var(--line);
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .spread-card.active {
+      border-color: var(--accent);
+      background: var(--elev-1);
+      box-shadow: 0 6px 18px rgba(24, 24, 27, 0.08);
+    }
+    .spread-card:active { transform: scale(0.97); }
+
+    /* Compact History List Row (takes tiny space, fits 6-8 records easily!) */
+    .history-row {
+      width: 100%;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .history-row:last-child { border-bottom: none; }
+    .history-row:active { background: var(--elev-2); }
+
+    .mini-stack {
+      position: relative;
+      width: 30px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .mini-stack img {
+      position: absolute;
+      width: 20px;
+      height: 34px;
+      object-fit: cover;
+      border-radius: 3.5px;
+      border: 1px solid var(--line);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+    }
+    .mini-stack img:nth-child(1) { left: 0; top: 1px; z-index: 3; }
+    .mini-stack img:nth-child(2) { left: 8px; top: 2px; z-index: 2; opacity: 0.88; transform: rotate(5deg); }
+
+    /* Modern Stationery Card Back */
+    .card-back-modern {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(155deg, var(--card-back-a) 0%, var(--card-back-b) 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-back-modern::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 6px;
+      border: 1px solid var(--card-back-line);
+      pointer-events: none;
+    }
+    .card-back-modern::after {
+      content: "✦";
+      color: var(--card-back-star);
+      font-size: 14px;
+      line-height: 1;
+    }
+    .card-back-modern.mini::before { inset: 3px; border-radius: 4px; }
+    .card-back-modern.mini::after { font-size: 10px; }
+
+    /* Tarot 3D Flip (Exact 200:351 Ratio) */
+    .tarot-card-scene {
+      perspective: 900px;
+      width: 100%;
+      aspect-ratio: 200 / 351;
+      position: relative;
+    }
+    .tarot-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.6s cubic-bezier(0.22, 0.85, 0.3, 1);
+    }
+    .tarot-card-inner.flipped { transform: rotateY(180deg); }
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 9px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(24, 24, 27, 0.14);
+    }
+    .tarot-face-back { border: 1px solid var(--line-strong); }
+    .tarot-face-front {
+      transform: rotateY(180deg);
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-img.reversed { transform: rotate(180deg); }
+
+    .rev-badge {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      z-index: 4;
+      background: var(--rev);
+      color: #FFF;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 3px 5px;
+      border-radius: 5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    .slot-empty {
+      width: 100%;
+      aspect-ratio: 200 / 351;
+      border-radius: 10px;
+      border: 1.25px dashed var(--line-strong);
+      background: var(--elev-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .slot-empty.next-target {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--elev-1);
+      color: var(--ink);
+      box-shadow: var(--card-shadow);
+    }
+
+    /* Celtic Cross Compact Mobile Layout */
+    .celtic-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-rows: repeat(4, auto);
+      gap: 5px;
+      align-items: start;
+      width: 100%;
+    }
+    .celtic-grid > * { min-width: 0; }
+    .celtic-slot-0 { grid-column: 2; grid-row: 2; }
+    .celtic-slot-1 { grid-column: 3; grid-row: 2; }
+    .celtic-slot-2 { grid-column: 2 / span 2; grid-row: 3; max-width: 58px; justify-self: center; width: 100%; }
+    .celtic-slot-3 { grid-column: 1; grid-row: 2; }
+    .celtic-slot-4 { grid-column: 2 / span 2; grid-row: 1; max-width: 58px; justify-self: center; width: 100%; }
+    .celtic-slot-5 { grid-column: 4; grid-row: 2; }
+    .celtic-slot-6 { grid-column: 5; grid-row: 4; }
+    .celtic-slot-7 { grid-column: 5; grid-row: 3; }
+    .celtic-slot-8 { grid-column: 5; grid-row: 2; }
+    .celtic-slot-9 { grid-column: 5; grid-row: 1; }
+
+    /* Manual 78-Card Horizontal Fan */
+    .fan-strip {
+      display: flex;
+      align-items: flex-end;
+      overflow-x: auto;
+      padding: 20px 24px 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .fan-card {
+      flex: 0 0 46px;
+      height: 80px;
+      margin-left: -18px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      box-shadow: -2px 4px 10px rgba(24, 24, 27, 0.15);
+      cursor: pointer;
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+      background: var(--elev-1);
+      will-change: transform, opacity;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, border-color 0.15s ease;
+    }
+    .fan-card:first-child { margin-left: 0; }
+    .fan-card:hover:not(:disabled) {
+      transform: translateY(-12px);
+      z-index: 10;
+      border-color: var(--accent);
+    }
+    .fan-card:active:not(:disabled) {
+      transform: translateY(-16px) scale(1.04);
+      z-index: 15;
+    }
+    .fan-card.taken {
+      opacity: 0.14;
+      pointer-events: none;
+      transform: translateY(8px);
+      border-style: dashed;
+    }
+
+    @keyframes fanWave {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .fan-shuffling .fan-card:nth-child(odd)  { animation: fanWave 0.26s ease-in-out 2; }
+    .fan-shuffling .fan-card:nth-child(even) { animation: fanWave 0.26s ease-in-out 0.13s 2; }
+
+    /* Bottom Sheet */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: var(--backdrop);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      animation: fadeIn 0.14s ease-out;
+    }
+    .sheet-panel {
+      width: 100%;
+      max-height: 90%;
+      background: var(--sheet-bg);
+      border-top: 1px solid var(--line);
+      border-radius: 26px 26px 0 0;
+      box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--line-strong);
+      margin: 10px auto 6px;
+      flex-shrink: 0;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(34px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+
+    .toast-banner {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--ink);
+      color: var(--accent-ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+    }
+
+    .modern-input {
+      width: 100%;
+      background: var(--elev-1);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 13px 15px;
+      outline: none;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.15s ease;
+    }
+    .modern-input::placeholder { color: var(--dim); }
+    .modern-input:focus { border-color: var(--accent); }
+
+    pre.export-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+      color: var(--code-ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+      max-height: 220px;
+      overflow-y: auto;
+      user-select: text;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) transparent;
+    }
+    pre.export-box::-webkit-scrollbar { width: 5px; }
+    pre.export-box::-webkit-scrollbar-track { background: transparent; }
+    pre.export-box::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <main class="phone-frame" id="phoneFrame" data-theme="light" aria-label="塔羅抽牌紀錄">
+      <!-- iOS Status Bar -->
+      <div class="ios-status-bar" aria-hidden="true">
+        <span id="statusClock">9:41</span>
+        <div class="dynamic-island"></div>
+        <div class="flex items-center gap-1.5">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="0.8"/><rect x="4" y="5" width="2.6" height="6" rx="0.8"/><rect x="8" y="2.5" width="2.6" height="8.5" rx="0.8"/><rect x="12" y="0" width="2.6" height="11" rx="0.8"/></svg>
+          <svg width="15" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2C5.2 0.8 10.8 0.8 14.5 4.2"/><path d="M4.2 7C6.4 5 9.6 5 11.8 7"/><circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <svg width="24" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="1" width="20.6" height="10" rx="2.6" stroke="currentColor" stroke-opacity="0.45"/><rect x="2.4" y="2.6" width="16.5" height="6.8" rx="1.4" fill="currentColor"/><path d="M23 4.2V7.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.5"/></svg>
+        </div>
+      </div>
+
+      <!-- Main Full-Height Content (No Bulky Bottom Tab Bar!) -->
+      <div id="appScroll" class="app-scroll"></div>
+
+      <!-- iOS Home Indicator -->
+      <div class="ios-home-bar" aria-hidden="true">
+        <div class="ios-home-pill"></div>
+      </div>
+
+      <div id="sheetRoot"></div>
+      <div id="toastRoot"></div>
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. 78-CARD TAROT DATA & EMBEDDED ARTWORK
+       ========================================================================= */
+    /* Card images served cleanly from ./cards/00.webp .. ./cards/77.webp */
+
+    const MAJOR_ARCANA = [
+      { id: 0,  num: '0',    zh: '愚者',     en: 'The Fool',           el: '風', up: '嶄新開始、自由探索、信任直覺、無畏出發', rev: '衝動魯莽、逃避責任、猶豫不前' },
+      { id: 1,  num: 'I',    zh: '魔術師',   en: 'The Magician',       el: '風', up: '創造力、善用資源、將想法化為行動', rev: '專注分散、言過其實、潛力尚未發揮' },
+      { id: 2,  num: 'II',   zh: '女祭司',   en: 'The High Priestess', el: '水', up: '直覺洞察、靜觀其變、內在深層智慧', rev: '忽略直覺、隱情浮現、內心紛擾' },
+      { id: 3,  num: 'III',  zh: '皇后',     en: 'The Empress',        el: '土', up: '豐盛滋養、美感創作、溫和包容', rev: '過度依賴、靈感受阻、疏於照顧自己' },
+      { id: 4,  num: 'IV',   zh: '皇帝',     en: 'The Emperor',        el: '火', up: '秩序結構、穩健掌控、理性決斷', rev: '固執控制、缺乏彈性、權責失衡' },
+      { id: 5,  num: 'V',    zh: '教皇',     en: 'The Hierophant',     el: '土', up: '傳統指引、系統學習、共同信念', rev: '打破常規、盲從框架、尋找獨立立場' },
+      { id: 6,  num: 'VI',   zh: '戀人',     en: 'The Lovers',         el: '風', up: '真誠契合、價值抉擇、深層連結', rev: '關係失衡、猶豫難決、理念分歧' },
+      { id: 7,  num: 'VII',  zh: '戰車',     en: 'The Chariot',        el: '水', up: '意志突破、果斷前行、整合對立力量', rev: '方向分散、急躁冒進、內在拉扯' },
+      { id: 8,  num: 'VIII', zh: '力量',     en: 'Strength',           el: '火', up: '以柔克剛、內在勇氣、耐心接納', rev: '自我懷疑、情緒壓抑、缺乏底氣' },
+      { id: 9,  num: 'IX',   zh: '隱者',     en: 'The Hermit',         el: '土', up: '獨處沉澱、內省尋道、清醒智慧', rev: '過度孤立、迴避現實、拒絕傾聽' },
+      { id: 10, num: 'X',    zh: '命運之輪', en: 'Wheel of Fortune',   el: '火', up: '轉折契機、順勢而行、週期更迭', rev: '抗拒變化、時機未熟、重複既有模式' },
+      { id: 11, num: 'XI',   zh: '正義',     en: 'Justice',            el: '風', up: '客觀平衡、因果清晰、誠實承擔', rev: '偏頗失衡、逃避責任、判斷失真' },
+      { id: 12, num: 'XII',  zh: '倒吊人',   en: 'The Hanged Man',     el: '水', up: '轉換視角、暫停等待、主動放下', rev: '無謂停滯、執著犧牲、難以轉念' },
+      { id: 13, num: 'XIII', zh: '死神',     en: 'Death',              el: '水', up: '階段結束、徹底蛻變、迎來新生', rev: '緊抓過去、延遲轉變、抗拒放手' },
+      { id: 14, num: 'XIV',  zh: '節制',     en: 'Temperance',         el: '火', up: '調和融合、循序漸進、內心平和', rev: '失衡極端、急於求成、節奏紊亂' },
+      { id: 15, num: 'XV',   zh: '惡魔',     en: 'The Devil',          el: '土', up: '慾望執念、物質束縛、直視陰影', rev: '掙脫枷鎖、覺察抽離、重拾自主' },
+      { id: 16, num: 'XVI',  zh: '高塔',     en: 'The Tower',          el: '火', up: '突發崩解、真相浮現、破舊立新', rev: '延緩衝擊、內部動搖、抗拒面對變動' },
+      { id: 17, num: 'XVII', zh: '星星',     en: 'The Star',           el: '風', up: '希望療癒、靈感清明、信任未來', rev: '信心動搖、疲憊失落、需要重連初心' },
+      { id: 18, num: 'XVIII',zh: '月亮',     en: 'The Moon',           el: '水', up: '潛意識波動、迷霧不安、直覺感受', rev: '迷霧漸散、看穿幻象、直面未知' },
+      { id: 19, num: 'XIX',  zh: '太陽',     en: 'The Sun',            el: '火', up: '光明喜悅、真誠綻放、清晰順遂', rev: '短暫陰霾、過度樂觀、重拾單純熱情' },
+      { id: 20, num: 'XX',   zh: '審判',     en: 'Judgement',          el: '火', up: '覺醒召喚、階段總結、釋懷重生', rev: '過度自責、遲疑不決、忽略內心呼喚' },
+      { id: 21, num: 'XXI',  zh: '世界',     en: 'The World',          el: '土', up: '圓滿達成、完整整合、邁向新篇章', rev: '尚差臨門一腳、未完待續、延遲收尾' }
+    ].map(c => ({ ...c, arcana: 'major', suit: 'major' }));
+
+    const SUITS = [
+      { key: 'wands',     zh: '權杖', en: 'Wands',     el: '火', themeUp: '熱情行動、創意推展', themeRev: '精力分散、行動延遲' },
+      { key: 'cups',      zh: '聖杯', en: 'Cups',      el: '水', themeUp: '情感流動、關係滋養', themeRev: '情緒壓抑、內心失衡' },
+      { key: 'swords',    zh: '寶劍', en: 'Swords',    el: '風', themeUp: '理性思辨、果斷釐清', themeRev: '思慮過度、溝通受阻' },
+      { key: 'pentacles', zh: '錢幣', en: 'Pentacles', el: '土', themeUp: '務實耕耘、穩定累積', themeRev: '資源失衡、過度焦慮現實' }
+    ];
+
+    const RANKS = [
+      { n: 1,  num: 'ACE',    zh: '王牌', en: 'Ace',    up: '純粹契機、全新起點', rev: '起點受阻、時機未明' },
+      { n: 2,  num: 'II',     zh: '二',   en: 'Two',    up: '權衡抉擇、初步連結', rev: '猶豫拉扯、難以定案' },
+      { n: 3,  num: 'III',    zh: '三',   en: 'Three',  up: '初步擴展、協作推進', rev: '配合不順、期待落差' },
+      { n: 4,  num: 'IV',     zh: '四',   en: 'Four',   up: '穩固根基、短暫休整', rev: '安逸僵化、鬆動調整' },
+      { n: 5,  num: 'V',      zh: '五',   en: 'Five',   up: '摩擦考驗、現實落差', rev: '衝突緩和、走出低谷' },
+      { n: 6,  num: 'VI',     zh: '六',   en: 'Six',    up: '互惠平衡、順流前進', rev: '付出失衡、回望過往' },
+      { n: 7,  num: 'VII',    zh: '七',   en: 'Seven',  up: '堅守評估、策略應對', rev: '動搖防備、重新審視' },
+      { n: 8,  num: 'VIII',   zh: '八',   en: 'Eight',  up: '專注推進、節奏加快', rev: '停滯卡關、急躁失準' },
+      { n: 9,  num: 'IX',     zh: '九',   en: 'Nine',   up: '獨立成熟、臨近收穫', rev: '過度防衛、內心疲憊' },
+      { n: 10, num: 'X',      zh: '十',   en: 'Ten',    up: '階段圓滿、承載責任', rev: '負荷過重、準備卸下' },
+      { n: 11, num: 'PAGE',   zh: '侍從', en: 'Page',   up: '好奇探索、新訊將至', rev: '尚欠成熟、分心拖延' },
+      { n: 12, num: 'KNIGHT', zh: '騎士', en: 'Knight', up: '積極奔赴、鮮明行動力', rev: '衝動魯莽、節奏失控' },
+      { n: 13, num: 'QUEEN',  zh: '王后', en: 'Queen',  up: '溫潤掌控、成熟同理', rev: '情緒敏感、界線模糊' },
+      { n: 14, num: 'KING',   zh: '國王', en: 'King',   up: '穩重主導、全局視野', rev: '過於強硬、掌控失衡' }
+    ];
+
+    const MINOR_ARCANA = [];
+    let mid = 22;
+    for (const s of SUITS) {
+      for (const r of RANKS) {
+        MINOR_ARCANA.push({
+          id: mid++,
+          arcana: 'minor',
+          suit: s.key,
+          rank: r.n,
+          num: r.num,
+          zh: `${s.zh}${r.zh}`,
+          en: `${r.en} of ${s.en}`,
+          el: s.el,
+          up: `${r.up}、${s.themeUp}`,
+          rev: `${r.rev}、${s.themeRev}`
+        });
+      }
+    }
+    const FULL_DECK = [...MAJOR_ARCANA, ...MINOR_ARCANA];
+    const CARD_BY_ID = Object.fromEntries(FULL_DECK.map(c => [c.id, c]));
+    const getCardImgSrc = id => `./cards/${String(id).padStart(2, '0')}.webp`;
+
+    /* =========================================================================
+       2. SPREADS & LOCALSTORAGE STATE
+       ========================================================================= */
+    const STORAGE_SPREADS_KEY = 'tarot_light_spreads_v4';
+    const STORAGE_HISTORY_KEY = 'tarot_light_history_v4';
+    const STORAGE_PREFS_KEY   = 'tarot_light_prefs_v4';
+
+    const BUILTIN_SPREADS = [
+      { id: 'single',    name: '單張指引',   layout: 'row',    builtin: true, positions: ['指引'] },
+      { id: 'three',     name: '時間三張',   layout: 'row',    builtin: true, positions: ['過去', '現在', '未來'] },
+      { id: 'situation', name: '情境三張',   layout: 'row',    builtin: true, positions: ['情況', '行動', '結果'] },
+      { id: 'choice',    name: '二選一',     layout: 'choice', builtin: true, positions: ['現況', '選擇 A・情況', '選擇 A・結果', '選擇 B・情況', '選擇 B・結果'] },
+      { id: 'relation',  name: '關係六張',   layout: 'grid',   builtin: true, positions: ['我', '對方', '關係現況', '我的需要', '對方的需要', '未來走向'] },
+      { id: 'celtic',    name: '凱爾特十字', layout: 'celtic', builtin: true, positions: ['現況', '阻礙', '根基', '過去', '目標', '近期未來', '自我', '環境', '希望與恐懼', '最終結果'] },
+      { id: 'twelve',    name: '月運十二宮', layout: 'grid',   builtin: true, positions: ['自我', '資源', '溝通', '家庭', '創造', '工作', '關係', '轉變', '信念', '事業', '人際', '內在'] }
+    ];
+
+    const SEED_HISTORY = [
+      {
+        id: 'seed_1',
+        createdAt: '2026-12-23 22:18',
+        question: '下個月轉職是否合適？',
+        spreadId: 'three',
+        spreadName: '時間三張',
+        layout: 'row',
+        positions: ['過去', '現在', '未來'],
+        cards: [
+          { cardId: 9,  reversed: false },
+          { cardId: 10, reversed: false },
+          { cardId: 19, reversed: false }
+        ],
+        note: '前期已沉澱許久，目前正好來到轉折契機。'
+      },
+      {
+        id: 'seed_2',
+        createdAt: '2026-12-20 14:05',
+        question: '近期與對方的相處為何略顯停滯？',
+        spreadId: 'situation',
+        spreadName: '情境三張',
+        layout: 'row',
+        positions: ['情況', '行動', '結果'],
+        cards: [
+          { cardId: 18, reversed: true },
+          { cardId: 37, reversed: false },
+          { cardId: 17, reversed: false }
+        ],
+        note: ''
+      }
+    ];
+
+    function loadJSON(key, fallback) {
+      try { const raw = localStorage.getItem(key); if (raw) return JSON.parse(raw); } catch (_) {}
+      return fallback;
+    }
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+    }
+
+    const prefs = loadJSON(STORAGE_PREFS_KEY, { spreadId: 'three', exportFmt: 'markdown', includePrompt: true, theme: 'light' });
+
+    const state = {
+      theme: prefs.theme === 'dark' ? 'dark' : 'light', // Default: Light!
+      step: 'setup',                                     // 'setup' | 'draw' | 'reveal'
+      question: '',
+      spreadId: prefs.spreadId || 'three',
+      exportFmt: prefs.exportFmt || 'markdown',
+      includePrompt: prefs.includePrompt !== false,
+
+      customSpreads: loadJSON(STORAGE_SPREADS_KEY, [
+        {
+          id: 'custom_demo_weekly',
+          name: '每週回顧四張',
+          layout: 'grid',
+          builtin: false,
+          positions: ['本週亮點', '內在阻礙', '關鍵學習', '下週焦點']
+        }
+      ]),
+      history: loadJSON(STORAGE_HISTORY_KEY, SEED_HISTORY),
+      historySearch: '',
+
+      deck: [],
+      slots: [],
+      targetSlot: 0,
+      shuffling: false,
+      flipped: false,
+      revealTimestamp: '',
+      currentRecordId: null,
+      copied: false,
+      revealViewMode: 'visual',
+
+      // Compact modals / sheets: 'history' | 'historyDetail' | 'spreads' | 'spreadEditor' | 'card'
+      sheet: null
+    };
+
+    const getAllSpreads = () => [...BUILTIN_SPREADS, ...state.customSpreads];
+    const getCurrentSpread = () => getAllSpreads().find(s => s.id === state.spreadId) || BUILTIN_SPREADS[1];
+
+    function persistPrefs() {
+      saveJSON(STORAGE_PREFS_KEY, {
+        spreadId: state.spreadId,
+        exportFmt: state.exportFmt,
+        includePrompt: state.includePrompt,
+        theme: state.theme
+      });
+    }
+
+    function applyTheme() {
+      document.getElementById('phoneFrame').setAttribute('data-theme', state.theme);
+      const isDark = state.theme === 'dark';
+      const meta = document.getElementById('themeColorMeta');
+      if (meta) meta.setAttribute('content', isDark ? '#0A0A0C' : '#F6F5F0');
+      document.body.style.background = isDark ? '#141417' : '#EAE8E2';
+    }
+
+    function formatNow() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function shortDate(str = '') {
+      // "2026-12-23 22:18" -> "12/23"
+      const m = str.match(/\d{4}-(\d{2})-(\d{2})/);
+      return m ? `${m[1]}/${m[2]}` : str;
+    }
+
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const root = document.getElementById('toastRoot');
+      root.innerHTML = `<div class="toast-banner">${escapeHTML(msg)}</div>`;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { root.innerHTML = ''; }, 1800);
+    }
+
+    /* =========================================================================
+       3. DECK, MANUAL DRAW & STRUCTURED EXPORT
+       ========================================================================= */
+    function buildShuffled78Deck() {
+      const arr = FULL_DECK.map(c => ({ cardId: c.id, reversed: Math.random() < 0.36, taken: false }));
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    const findFirstEmptySlot = () => state.slots.findIndex(s => s === null);
+
+    function startDrawing() {
+      const spread = getCurrentSpread();
+      state.deck = buildShuffled78Deck();
+      state.slots = new Array(spread.positions.length).fill(null);
+      state.targetSlot = 0;
+      state.shuffling = false;
+      state.flipped = false;
+      state.currentRecordId = null;
+      state.copied = false;
+      state.step = 'draw';
+      document.getElementById('appScroll').scrollTop = 0;
+      renderScreen();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    }
+
+    function updateDrawUIInPlace() {
+      const spread = getCurrentSpread();
+      const drawnCount = state.slots.filter(Boolean).length;
+      const total = spread.positions.length;
+      const allFilled = drawnCount === total;
+      const remaining = state.deck.filter(d => !d.taken).length;
+      const activePos = spread.positions[state.targetSlot] || '';
+
+      const prog = document.getElementById('drawProgressText');
+      if (prog) prog.textContent = `已選 ${drawnCount} / ${total}`;
+
+      const undoBtn = document.getElementById('undoDrawBtn');
+      if (undoBtn) undoBtn.disabled = drawnCount === 0 || state.shuffling;
+
+      const stage = document.getElementById('drawSpreadStage');
+      if (stage) stage.innerHTML = renderSpreadGrid({ spread, slots: state.slots, mode: 'draw' });
+
+      const status = document.getElementById('deckStatusPrompt');
+      if (status) {
+        status.textContent = state.shuffling
+          ? '洗牌中…'
+          : allFilled
+            ? '所有牌位已選取完成'
+            : `請選取第 ${state.targetSlot + 1} 張：${activePos}`;
+      }
+      const remEl = document.getElementById('deckRemainingText');
+      if (remEl) remEl.textContent = `餘 ${remaining}`;
+
+      const fanEl = document.getElementById('manualFanStrip');
+      if (fanEl) {
+        fanEl.classList.toggle('fan-shuffling', state.shuffling);
+        fanEl.classList.toggle('pointer-events-none', state.shuffling);
+        const btns = fanEl.children;
+        for (let i = 0; i < btns.length; i++) {
+          const d = state.deck[i];
+          if (!d) continue;
+          btns[i].classList.toggle('taken', d.taken);
+          btns[i].disabled = d.taken || allFilled;
+        }
+      }
+
+      const footer = document.getElementById('drawFooterBar');
+      if (footer) footer.innerHTML = renderDrawFooterHTML(drawnCount, allFilled);
+    }
+
+    function renderDrawFooterHTML(drawnCount, allFilled) {
+      if (allFilled) {
+        return `<button type="button" data-action="reveal-all" class="btn-primary w-full">翻開牌面</button>`;
+      }
+      return `
+        <div class="flex items-center justify-between gap-2.5">
+          <button type="button" data-action="shuffle-deck" ${state.shuffling ? 'disabled' : ''} class="btn-secondary flex-1">${drawnCount > 0 ? '洗剩餘牌' : '洗牌'}</button>
+          <button type="button" data-action="draw-remaining" ${state.shuffling ? 'disabled' : ''} class="btn-secondary flex-1">隨機補齊</button>
+        </div>
+      `;
+    }
+
+    function shuffleDeckAnimated() {
+      if (state.shuffling || findFirstEmptySlot() === -1) return;
+      state.shuffling = true;
+      updateDrawUIInPlace();
+      setTimeout(() => {
+        const undrawnIndices = [];
+        for (let i = 0; i < state.deck.length; i++) {
+          if (!state.deck[i].taken) undrawnIndices.push(i);
+        }
+        const pool = undrawnIndices.map(i => ({
+          cardId: state.deck[i].cardId,
+          reversed: Math.random() < 0.36,
+          taken: false
+        }));
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        undrawnIndices.forEach((deckPos, k) => {
+          state.deck[deckPos] = pool[k];
+        });
+        state.shuffling = false;
+        updateDrawUIInPlace();
+        showToast(undrawnIndices.length === 78 ? '已洗牌' : `已重洗剩餘 ${undrawnIndices.length} 張`);
+      }, 540);
+    }
+
+    function pickFanCard(deckIdx) {
+      if (state.shuffling || state.deck[deckIdx]?.taken) return;
+      const slotIdx = state.slots[state.targetSlot] === null ? state.targetSlot : findFirstEmptySlot();
+      if (slotIdx === -1) return;
+      state.deck[deckIdx].taken = true;
+      state.slots[slotIdx] = { cardId: state.deck[deckIdx].cardId, reversed: state.deck[deckIdx].reversed, deckIdx };
+      const next = findFirstEmptySlot();
+      state.targetSlot = next === -1 ? state.slots.length - 1 : next;
+      updateDrawUIInPlace();
+    }
+
+    function drawRemainingRandom() {
+      if (state.shuffling) return;
+      let slotIdx = findFirstEmptySlot();
+      while (slotIdx !== -1) {
+        const available = [];
+        for (let i = 0; i < state.deck.length; i++) if (!state.deck[i].taken) available.push(i);
+        if (!available.length) break;
+        const pick = available[Math.floor(Math.random() * available.length)];
+        state.deck[pick].taken = true;
+        state.slots[slotIdx] = { cardId: state.deck[pick].cardId, reversed: state.deck[pick].reversed, deckIdx: pick };
+        slotIdx = findFirstEmptySlot();
+      }
+      updateDrawUIInPlace();
+    }
+
+    function undoLastDraw() {
+      if (state.shuffling) return;
+      let lastIdx = -1;
+      for (let i = state.slots.length - 1; i >= 0; i--) {
+        if (state.slots[i] !== null) { lastIdx = i; break; }
+      }
+      if (lastIdx === -1) return;
+      state.deck[state.slots[lastIdx].deckIdx].taken = false;
+      state.slots[lastIdx] = null;
+      state.targetSlot = lastIdx;
+      updateDrawUIInPlace();
+    }
+
+    function reselectSlot(slotIdx) {
+      const existing = state.slots[slotIdx];
+      if (!existing || state.shuffling) return;
+      state.deck[existing.deckIdx].taken = false;
+      state.slots[slotIdx] = null;
+      state.targetSlot = slotIdx;
+      updateDrawUIInPlace();
+      showToast(`已退回，請重選第 ${slotIdx + 1} 張`);
+    }
+
+    function revealAllCards() {
+      if (findFirstEmptySlot() !== -1) return;
+      const spread = getCurrentSpread();
+      state.revealTimestamp = formatNow();
+      state.flipped = false;
+      state.step = 'reveal';
+      state.revealViewMode = 'visual';
+      state.copied = false;
+
+      const recId = 'rec_' + Date.now();
+      const newRecord = {
+        id: recId,
+        createdAt: state.revealTimestamp,
+        question: state.question.trim(),
+        spreadId: spread.id,
+        spreadName: spread.name,
+        layout: spread.layout || 'grid',
+        positions: [...spread.positions],
+        cards: state.slots.map(s => ({ cardId: s.cardId, reversed: s.reversed })),
+        note: ''
+      };
+      state.currentRecordId = recId;
+      state.history = [newRecord, ...state.history];
+      saveJSON(STORAGE_HISTORY_KEY, state.history);
+
+      document.getElementById('appScroll').scrollTop = 0;
+      renderScreen();
+
+      requestAnimationFrame(() => {
+        state.slots.forEach((_, idx) => {
+          setTimeout(() => {
+            const el = document.getElementById(`reveal-card-${idx}`);
+            if (el) el.classList.add('flipped');
+          }, 80 + idx * 75);
+        });
+        state.flipped = true;
+      });
+    }
+
+    function buildExportText(record, fmt = 'markdown', includePrompt = true) {
+      const posLine = record.positions.join('／');
+      const cardRows = record.cards.map((c, i) => {
+        const card = CARD_BY_ID[c.cardId];
+        return {
+          idx: i + 1,
+          pos: record.positions[i] || `第${i + 1}張`,
+          zh: card.zh,
+          en: card.en,
+          ori: c.reversed ? '逆位' : '正位',
+          el: card.el,
+          arcana: card.arcana === 'major' ? '大牌' : '小牌'
+        };
+      });
+
+      if (fmt === 'plain') {
+        const lines = [];
+        if (record.question) lines.push(`問題：${record.question}`);
+        lines.push(`牌陣：${record.spreadName}（${posLine}）`);
+        lines.push(`日期：${record.createdAt}`);
+        cardRows.forEach(r => lines.push(`${r.idx}. ${r.pos} — ${r.zh} (${r.en}) ${r.ori}`));
+        if (record.note && record.note.trim()) lines.push(`筆記：${record.note.trim()}`);
+        return lines.join('\n');
+      }
+
+      const tableLines = [
+        '| # | 牌位 | 牌名 | 正逆位 | 元素 |',
+        '| --- | --- | --- | --- | --- |',
+        ...cardRows.map(r => `| ${r.idx} | ${r.pos} | ${r.zh} (${r.en}) | ${r.ori} | ${r.el}（${r.arcana}） |`)
+      ];
+
+      const headerBlock = [
+        `## 塔羅抽牌紀錄`,
+        record.question ? `- **提問內容**：${record.question}` : `- **提問內容**：（未填寫，請以整體指引切入）`,
+        `- **使用牌陣**：${record.spreadName}（${posLine}）`,
+        `- **抽牌時間**：${record.createdAt}`,
+        '',
+        ...tableLines
+      ];
+      if (record.note && record.note.trim()) {
+        headerBlock.push('', `> **補充背景／筆記**：${record.note.trim()}`);
+      }
+
+      if (!includePrompt) return headerBlock.join('\n');
+
+      return [
+        `# 塔羅解牌請求`,
+        '',
+        ...headerBlock,
+        '',
+        `---`,
+        '',
+        `## 解讀指引與參考要求`,
+        `請以專業、客觀且具同理心的塔羅解讀師視角，為以上抽牌結果撰寫深入解析：`,
+        '',
+        `### 1. 解讀依據與參考資料`,
+        `- **牌面象徵系統**：參考經典塔羅體系與《塔羅圖解鑰匙》（*The Pictorial Key to the Tarot*）等傳統牌義，細緻觀察每張牌的人物姿態、視線方向、色彩與關鍵符號。`,
+        `- **結構與能量脈絡**：綜合分析四元素（火、水、風、土）的分佈與缺失、大阿爾克那與小阿爾克那的比例、數字遞進及宮廷牌角色意義。`,
+        `- **正逆位詮釋**：逆位請勿單純解讀為「負面」，請依語境分析其是否代表內化、延遲、過度或需要重新校準的能量。`,
+        '',
+        `### 2. 請依以下結構撰寫解牌`,
+        `1. **整體局勢總覽**：從元素比重、大牌數量與牌面呼應，先點出核心主題與能量走向。`,
+        `2. **逐位深度解析**：依牌陣順序結合「牌位含義 × 圖像細節 × 正逆位狀態」逐一解讀，並說明牌與牌之間的關聯或張力。`,
+        `3. **盲點與關鍵提醒**：點出提問者可能忽略的內在心態、假設或外在變數。`,
+        `4. **具體行動建議**：提出 2 至 3 項清晰、可執行的下一步方向與後續觀察重點（請避免宿命論與絕對化斷言）。`
+      ].join('\n');
+    }
+
+    async function copyTextSafe(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return true;
+      } catch (_) { return false; }
+    }
+
+    /* =========================================================================
+       4. MINI SPREAD THUMBNAIL & SPREAD STAGE RENDERERS
+       ========================================================================= */
+    function renderSpreadThumbnail(spread, active = false) {
+      const stroke = active ? 'var(--ink)' : 'var(--dim)';
+      const fill = active ? 'var(--elev-3)' : 'var(--elev-2)';
+      const n = spread.positions.length;
+      let rects = '';
+      if (spread.layout === 'celtic' && n === 10) {
+        const coords = [[16,14],[23,14],[19,24],[6,14],[19,4],[32,14],[46,27],[46,19],[46,11],[46,3]];
+        rects = coords.map(([x,y]) => `<rect x="${x}" y="${y}" width="6" height="9" rx="1.2" fill="${fill}" stroke="${stroke}" stroke-width="0.9"/>`).join('');
+      } else if (spread.layout === 'choice' && n === 5) {
+        const coords = [[26,24],[12,13],[12,2],[40,13],[40,2]];
+        rects = coords.map(([x,y]) => `<rect x="${x}" y="${y}" width="8" height="10" rx="1.4" fill="${fill}" stroke="${stroke}" stroke-width="0.9"/>`).join('');
+      } else if (n <= 3) {
+        const w = 11, h = 18, gap = 5;
+        const startX = (60 - (n * w + (n - 1) * gap)) / 2;
+        for (let i = 0; i < n; i++) rects += `<rect x="${startX + i * (w + gap)}" y="9" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
+      } else {
+        const cols = n <= 4 ? 4 : n <= 6 ? 3 : 4;
+        const rows = Math.ceil(n / cols);
+        const w = cols === 4 ? 9 : 11;
+        const h = rows >= 3 ? 9 : 13;
+        const gx = 4, gy = 3;
+        const totalH = rows * h + (rows - 1) * gy;
+        const startY = Math.max(2, (36 - totalH) / 2);
+        for (let i = 0; i < n; i++) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const inRow = r === rows - 1 ? (n - r * cols) : cols;
+          const startX = (60 - (inRow * w + (inRow - 1) * gx)) / 2;
+          rects += `<rect x="${startX + c * (w + gx)}" y="${startY + r * (h + gy)}" width="${w}" height="${h}" rx="1.4" fill="${fill}" stroke="${stroke}" stroke-width="0.9"/>`;
+        }
+      }
+      return `<svg viewBox="0 0 60 36" class="w-12 h-8 block" aria-hidden="true">${rects}</svg>`;
+    }
+
+    function renderSpreadGrid({ spread, slots, mode, startFlipped = false }) {
+      const n = spread.positions.length;
+      const isCeltic = spread.layout === 'celtic' && n === 10;
+      const isChoice = spread.layout === 'choice' && n === 5;
+
+      const renderSlotCard = (idx) => {
+        const item = slots[idx];
+        const posLabel = spread.positions[idx] || `第${idx + 1}張`;
+        const compact = isCeltic;
+
+        if (!item) {
+          const isNext = mode === 'draw' && state.targetSlot === idx;
+          return `
+            <div class="flex flex-col items-center gap-1.5 ${isCeltic ? `celtic-slot-${idx}` : ''}">
+              <button type="button" data-action="select-slot" data-idx="${idx}" class="slot-empty ${isNext ? 'next-target' : ''}">
+                <span class="${compact ? 'text-xs' : 'text-sm'} font-medium">${idx + 1}</span>
+                ${isNext && !compact ? `<span class="text-[10px] t-muted">待選</span>` : ''}
+              </button>
+              <div class="${compact ? 'text-[10px]' : 'text-[11px]'} t-muted truncate max-w-[82px] text-center">${escapeHTML(posLabel)}</div>
+            </div>
+          `;
+        }
+
+        const card = CARD_BY_ID[item.cardId];
+        const isFlipped = mode === 'history' || startFlipped;
+        const sceneId = mode === 'reveal' ? `id="reveal-card-${idx}"` : '';
+
+        return `
+          <div class="flex flex-col items-center gap-1.5 ${isCeltic ? `celtic-slot-${idx}` : ''}">
+            <div class="tarot-card-scene cursor-pointer" data-action="${mode === 'draw' ? 'reselect-slot' : 'inspect-card'}" data-idx="${idx}" data-card-id="${item.cardId}" data-reversed="${item.reversed ? '1' : '0'}" data-pos="${escapeHTML(posLabel)}">
+              <div ${sceneId} class="tarot-card-inner ${isFlipped ? 'flipped' : ''}">
+                <div class="tarot-face tarot-face-back">
+                  <div class="card-back-modern ${compact ? 'mini' : ''}"></div>
+                </div>
+                <div class="tarot-face tarot-face-front">
+                  <img src="${getCardImgSrc(card.id)}" alt="${escapeHTML(card.zh)} ${escapeHTML(card.en)}" decoding="async" class="card-img ${item.reversed ? 'reversed' : ''}" />
+                  ${item.reversed ? `<span class="rev-badge">逆</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="text-center leading-tight w-full px-0.5">
+              <div class="${compact ? 'text-[10px]' : 'text-[11px]'} t-soft truncate">${escapeHTML(posLabel)}</div>
+              ${mode === 'draw' ? `
+                <button type="button" data-action="reselect-slot" data-idx="${idx}" class="mt-0.5 text-[11px] t-muted bg-transparent border-0 p-0 cursor-pointer">重選</button>
+              ` : `
+                <div class="${compact ? 'text-[10px]' : 'text-[11px]'} font-medium truncate mt-0.5 ${item.reversed ? 't-rev' : 't-muted'}">
+                  ${escapeHTML(card.zh)}·${item.reversed ? '逆' : '正'}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      };
+
+      if (isCeltic) return `<div class="celtic-grid">${spread.positions.map((_, i) => renderSlotCard(i)).join('')}</div>`;
+      if (isChoice) {
+        return `
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="space-y-2 p-2.5 rounded-2xl" style="background:var(--elev-2);border:1px solid var(--line);">
+                <div class="text-[11px] text-center t-muted font-medium">選擇 A</div>
+                <div class="grid grid-cols-2 gap-2">${renderSlotCard(1)}${renderSlotCard(2)}</div>
+              </div>
+              <div class="space-y-2 p-2.5 rounded-2xl" style="background:var(--elev-2);border:1px solid var(--line);">
+                <div class="text-[11px] text-center t-muted font-medium">選擇 B</div>
+                <div class="grid grid-cols-2 gap-2">${renderSlotCard(3)}${renderSlotCard(4)}</div>
+              </div>
+            </div>
+            <div class="max-w-[96px] mx-auto">${renderSlotCard(0)}</div>
+          </div>
+        `;
+      }
+      if (n === 1) return `<div class="max-w-[164px] mx-auto">${renderSlotCard(0)}</div>`;
+      if (n === 2) return `<div class="grid grid-cols-2 gap-3.5 max-w-[268px] mx-auto">${[0,1].map(renderSlotCard).join('')}</div>`;
+      if (n === 3) return `<div class="grid grid-cols-3 gap-3">${[0,1,2].map(renderSlotCard).join('')}</div>`;
+      if (n === 4) return `<div class="grid grid-cols-2 gap-3 max-w-[260px] mx-auto">${[0,1,2,3].map(renderSlotCard).join('')}</div>`;
+      return `<div class="grid grid-cols-3 gap-2.5">${spread.positions.map((_, i) => renderSlotCard(i)).join('')}</div>`;
+    }
+
+    /* =========================================================================
+       5. MAIN VIEWS (Clean Light Minimalism + Compact Corner History Entry)
+       ========================================================================= */
+    function renderSpreadPositionLine(spread) {
+      return spread.positions
+        .map((p, i) => `<span class="t-warm font-medium">${i + 1}</span> ${escapeHTML(p)}`)
+        .join(' · ');
+    }
+
+    function renderThemeIcon() {
+      if (state.theme === 'light') {
+        return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+      }
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+    }
+
+    function renderSetupView() {
+      const spreads = getAllSpreads();
+      const current = getCurrentSpread();
+
+      return `
+        <div class="min-h-full px-5 pt-3 pb-4 flex flex-col justify-between gap-5">
+          <div class="space-y-5">
+            <!-- Top Header: Clean History Button (No Number Badge) & Theme Toggle -->
+            <header class="pt-1 flex items-center justify-between gap-2">
+              <h1 class="text-[24px] font-semibold tracking-tight t-ink m-0 leading-tight whitespace-nowrap">塔羅抽牌</h1>
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button type="button" data-action="open-history-sheet" class="btn-pill" aria-label="檢視抽牌紀錄">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>紀錄</span>
+                </button>
+                <button type="button" data-action="toggle-theme" class="icon-circle-btn" aria-label="切換深淺色主題" title="切換主題">
+                  ${renderThemeIcon()}
+                </button>
+              </div>
+            </header>
+
+            <!-- 1. 選擇牌陣 -->
+            <section class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-[13px] font-medium t-muted m-0">選擇牌陣</h2>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-action="open-spreads-sheet" class="btn-text text-[12px] px-1 min-h-0">管理</button>
+                  <button type="button" data-action="open-new-spread" class="btn-pill min-h-[26px] px-2.5 text-[11px]">+ 新增</button>
+                </div>
+              </div>
+
+              <div id="spreadCarousel" class="flex gap-2.5 overflow-x-auto no-scrollbar -mx-5 px-5 py-0.5">
+                ${spreads.map(s => {
+                  const isOn = s.id === current.id;
+                  return `
+                    <button type="button" data-action="pick-spread" data-id="${s.id}" class="spread-card ${isOn ? 'active' : ''}">
+                      <div class="flex items-center justify-between w-full">
+                        <span class="text-[11px] t-muted">${s.positions.length} 張</span>
+                        ${!s.builtin ? `<span class="text-[10px] px-1.5 py-0.5 rounded-md t-warm" style="background:var(--elev-2);">自訂</span>` : ''}
+                      </div>
+                      <div class="flex justify-center py-0.5">${renderSpreadThumbnail(s, isOn)}</div>
+                      <div class="text-[13.5px] font-semibold t-ink truncate">${escapeHTML(s.name)}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div id="setupSpreadPreview" class="px-0.5 pt-0.5 text-[12px] t-muted leading-relaxed">
+                ${renderSpreadPositionLine(current)}
+              </div>
+            </section>
+
+            <!-- 2. 輸入問題 -->
+            <section class="space-y-2">
+              <label for="questionInput" class="block text-[13px] font-medium t-muted">詢問問題</label>
+              <textarea id="questionInput" rows="3" class="modern-input resize-none" placeholder="寫下你想了解的困惑或主題…">${escapeHTML(state.question)}</textarea>
+            </section>
+          </div>
+
+          <!-- Primary CTA -->
+          <div class="pt-1">
+            <button type="button" data-action="start-draw" class="btn-primary w-full">開始抽牌</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDrawView() {
+      const spread = getCurrentSpread();
+      const drawnCount = state.slots.filter(Boolean).length;
+      const total = spread.positions.length;
+      const allFilled = drawnCount === total;
+      const remaining = state.deck.filter(d => !d.taken).length;
+      const activePos = spread.positions[state.targetSlot] || '';
+
+      return `
+        <div class="h-full px-5 pt-2 pb-3 flex flex-col gap-3 overflow-hidden">
+          <div class="flex items-center justify-between flex-shrink-0">
+            <button type="button" data-action="restart-setup" class="btn-text flex items-center gap-1 -ml-1.5 t-ink">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              <span>返回</span>
+            </button>
+            <div class="text-center">
+              <div class="text-[14px] font-semibold t-ink">${escapeHTML(spread.name)}</div>
+              <div id="drawProgressText" class="text-[11px] t-muted">已選 ${drawnCount} / ${total}</div>
+            </div>
+            <button id="undoDrawBtn" type="button" data-action="undo-draw" ${drawnCount === 0 ? 'disabled' : ''} class="btn-text -mr-1.5">復原</button>
+          </div>
+
+          ${state.question.trim() ? `
+            <div class="text-[12.5px] t-muted text-center px-1 truncate flex-shrink-0">
+              ${escapeHTML(state.question.trim())}
+            </div>
+          ` : ''}
+
+          <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col">
+            <section id="drawSpreadStage" class="my-auto py-1">
+              ${renderSpreadGrid({ spread, slots: state.slots, mode: 'draw' })}
+            </section>
+          </div>
+
+          <section class="surface-box overflow-hidden flex-shrink-0">
+            <div class="px-4 pt-3 pb-1 flex items-center justify-between gap-2 text-[12px]">
+              <span id="deckStatusPrompt" class="t-ink font-medium truncate">
+                ${allFilled ? '所有牌位已選取完成' : `請選取第 ${state.targetSlot + 1} 張：${escapeHTML(activePos)}`}
+              </span>
+              <span id="deckRemainingText" class="text-[11px] t-muted flex-shrink-0 whitespace-nowrap">餘 ${remaining}</span>
+            </div>
+
+            <div id="manualFanStrip" class="fan-strip no-scrollbar">
+              ${state.deck.map((d, idx) => `
+                <button type="button" data-action="pick-fan-card" data-idx="${idx}" ${d.taken || allFilled ? 'disabled' : ''} class="fan-card ${d.taken ? 'taken' : ''}" aria-label="第 ${idx + 1} 張牌">
+                  <div class="card-back-modern mini"></div>
+                </button>
+              `).join('')}
+            </div>
+
+            <div id="drawFooterBar" class="px-3.5 pb-3.5 pt-1">
+              ${renderDrawFooterHTML(drawnCount, allFilled)}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderRevealView() {
+      const spread = getCurrentSpread();
+      const record = state.history.find(h => h.id === state.currentRecordId) || {
+        createdAt: state.revealTimestamp,
+        question: state.question.trim(),
+        spreadName: spread.name,
+        positions: spread.positions,
+        cards: state.slots,
+        note: ''
+      };
+      const exportStr = buildExportText(record, state.exportFmt, state.includePrompt);
+
+      return `
+        <div class="px-5 pt-2 pb-5 space-y-4">
+          <!-- Header -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="text-[19px] font-semibold t-ink m-0 truncate">${escapeHTML(spread.name)}</h2>
+              <div class="text-[11px] t-muted mt-0.5 whitespace-nowrap">${escapeHTML(record.createdAt)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+              <div class="ios-seg">
+                <button type="button" data-action="set-reveal-view" data-val="visual" class="ios-seg-btn ${state.revealViewMode === 'visual' ? 'active' : ''}">牌面</button>
+                <button type="button" data-action="set-reveal-view" data-val="list" class="ios-seg-btn ${state.revealViewMode === 'list' ? 'active' : ''}">清單</button>
+              </div>
+              <button type="button" data-action="open-history-sheet" class="icon-circle-btn" aria-label="紀錄" title="抽牌紀錄">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </button>
+            </div>
+          </div>
+
+          ${record.question ? `
+            <div class="px-0.5 text-[13px] t-muted leading-relaxed">
+              ${escapeHTML(record.question)}
+            </div>
+          ` : ''}
+
+          <!-- Revealed Cards -->
+          ${state.revealViewMode === 'visual' ? `
+            <section class="surface-box p-3.5">
+              ${renderSpreadGrid({ spread, slots: state.slots, mode: 'reveal', startFlipped: state.flipped })}
+            </section>
+          ` : `
+            <section class="surface-box overflow-hidden">
+              ${state.slots.map((s, idx) => {
+                const card = CARD_BY_ID[s.cardId];
+                const pos = spread.positions[idx] || `第${idx + 1}張`;
+                return `
+                  <button type="button" data-action="inspect-card" data-card-id="${card.id}" data-reversed="${s.reversed ? '1' : '0'}" data-pos="${escapeHTML(pos)}" class="history-row">
+                    <div class="w-10 aspect-[200/351] rounded-md overflow-hidden flex-shrink-0 relative shadow-sm">
+                      <img src="${getCardImgSrc(card.id)}" alt="${escapeHTML(card.zh)}" decoding="async" class="card-img ${s.reversed ? 'reversed' : ''}" />
+                      ${s.reversed ? `<span class="rev-badge" style="font-size:8px;padding:1.5px 3.5px;top:2px;right:2px;">逆</span>` : ''}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <div class="text-[11px] t-muted">${idx + 1}. ${escapeHTML(pos)}</div>
+                      <div class="text-[14.5px] font-medium t-ink flex items-center gap-1.5 mt-0.5">
+                        <span>${escapeHTML(card.zh)}</span>
+                        <span class="text-[11px] ${s.reversed ? 't-rev' : 't-muted'}">${s.reversed ? '逆位' : '正位'}</span>
+                      </div>
+                      <div class="text-[11px] t-muted truncate mt-0.5">${escapeHTML(s.reversed ? card.rev : card.up)}</div>
+                    </div>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--dim)" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                `;
+              }).join('')}
+            </section>
+          `}
+
+          <!-- Export & Copy Panel -->
+          <section class="surface-box p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[13.5px] font-medium t-ink whitespace-nowrap flex-shrink-0">匯出結果</span>
+              <div class="ios-seg" id="exportFmtBtns">
+                <button type="button" data-action="set-export-fmt" data-val="plain" class="ios-seg-btn ${state.exportFmt === 'plain' ? 'active' : ''}">純文字</button>
+                <button type="button" data-action="set-export-fmt" data-val="markdown" class="ios-seg-btn ${state.exportFmt === 'markdown' ? 'active' : ''}">Markdown</button>
+              </div>
+            </div>
+
+            <div id="promptToggleRow" class="${state.exportFmt === 'markdown' ? 'flex' : 'hidden'} items-center justify-between text-[12px] t-muted pt-0.5">
+              <span>附帶 AI 解牌指引（Prompt）</span>
+              <button id="togglePromptBtn" type="button" data-action="toggle-md-prompt" class="btn-pill text-[11px] ${state.includePrompt ? 'solid' : ''}">
+                ${state.includePrompt ? '已啟用' : '未啟用'}
+              </button>
+            </div>
+
+            <pre id="revealExportPre" class="export-box">${escapeHTML(exportStr)}</pre>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+              <button id="copyCurrentBtn" type="button" data-action="copy-current" class="btn-primary min-h-[46px] text-[14px]">
+                ${state.copied ? '已複製' : '複製結果'}
+              </button>
+              <button type="button" data-action="restart-setup" class="btn-secondary min-h-[46px] text-[14px]">重新抽牌</button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       6. COMPACT SHEETS: HISTORY / HISTORY DETAIL / SPREADS / EDITOR / CARD ZOOM
+       ========================================================================= */
+    function renderCompactHistoryRowsHTML() {
+      const q = state.historySearch.trim().toLowerCase();
+      const filtered = state.history.filter(h => {
+        if (!q) return true;
+        const cardNames = h.cards.map(c => {
+          const info = CARD_BY_ID[c.cardId];
+          return info ? `${info.zh} ${info.en}` : '';
+        }).join(' ');
+        return `${h.question} ${h.spreadName} ${h.note || ''} ${cardNames}`.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        return `<div class="p-8 text-center text-[13px] t-muted">${state.history.length === 0 ? '目前尚無抽牌紀錄。' : '找不到符合條件的紀錄。'}</div>`;
+      }
+
+      return filtered.map(rec => {
+        const previewCards = rec.cards.slice(0, 2);
+        const cardSummary = rec.cards.slice(0, 3).map(c => {
+          const info = CARD_BY_ID[c.cardId];
+          return info ? `${info.zh}${c.reversed ? '逆' : ''}` : '';
+        }).join(' · ') + (rec.cards.length > 3 ? ` +${rec.cards.length - 3}` : '');
+
+        return `
+          <button type="button" data-action="open-history-detail" data-id="${rec.id}" class="history-row">
+            <div class="mini-stack">
+              ${previewCards.map(c => `<img src="${getCardImgSrc(c.cardId)}" alt="" decoding="async" class="${c.reversed ? 'reversed' : ''}" />`).join('')}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13.5px] font-medium t-ink truncate">${rec.question ? escapeHTML(rec.question) : escapeHTML(rec.spreadName)}</span>
+                <span class="text-[11px] t-dim flex-shrink-0">${shortDate(rec.createdAt)}</span>
+              </div>
+              <div class="text-[11.5px] t-muted truncate mt-0.5">
+                <span>${escapeHTML(rec.spreadName)}</span> · <span>${escapeHTML(cardSummary)}</span>
+              </div>
+            </div>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--dim)" stroke-width="2" stroke-linecap="round" class="flex-shrink-0"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderBottomSheet() {
+      const root = document.getElementById('sheetRoot');
+      if (!state.sheet) { root.innerHTML = ''; return; }
+
+      /* 1. Compact History Sheet */
+      if (state.sheet.type === 'history') {
+        root.innerHTML = `
+          <div class="sheet-backdrop" data-action="close-sheet-bg">
+            <div class="sheet-panel">
+              <div class="sheet-handle"></div>
+              <div class="px-5 pt-1 pb-3 flex items-center justify-between" style="border-bottom:1px solid var(--line);">
+                <h3 class="text-[16px] font-semibold t-ink m-0">抽牌紀錄</h3>
+                <button type="button" data-action="close-sheet" class="btn-pill">關閉</button>
+              </div>
+              <div class="px-4 py-3 overflow-y-auto no-scrollbar space-y-3">
+                <input id="historySearchInput" type="search" value="${escapeHTML(state.historySearch)}" class="modern-input py-2 px-3.5 text-[13px] rounded-xl" placeholder="搜尋問題、牌名或筆記…" />
+                <div id="historyListContainer" class="surface-box overflow-hidden">
+                  ${renderCompactHistoryRowsHTML()}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* 2. Spreads Library Sheet */
+      if (state.sheet.type === 'spreads') {
+        root.innerHTML = `
+          <div class="sheet-backdrop" data-action="close-sheet-bg">
+            <div class="sheet-panel">
+              <div class="sheet-handle"></div>
+              <div class="px-5 pt-1 pb-3 flex items-center justify-between" style="border-bottom:1px solid var(--line);">
+                <h3 class="text-[16px] font-semibold t-ink m-0">管理牌陣</h3>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-action="open-new-spread" class="btn-pill solid">+ 新增</button>
+                  <button type="button" data-action="close-sheet" class="btn-pill">完成</button>
+                </div>
+              </div>
+              <div class="px-4 py-3.5 pb-8 overflow-y-auto no-scrollbar space-y-4">
+                <section class="space-y-2">
+                  <div class="text-[11.5px] font-medium t-muted px-1">自訂牌陣（${state.customSpreads.length}）</div>
+                  ${state.customSpreads.length === 0 ? `
+                    <div class="surface-box p-4 text-center text-[12.5px] t-muted">尚未建立自訂牌陣</div>
+                  ` : state.customSpreads.map(s => `
+                    <div class="surface-box p-3 space-y-2.5">
+                      <div class="flex items-center gap-2.5">
+                        <div class="p-1.5 rounded-xl flex-shrink-0" style="background:var(--elev-2);">${renderSpreadThumbnail(s, true)}</div>
+                        <div class="min-w-0 flex-1">
+                          <div class="text-[14px] font-semibold t-ink truncate">${escapeHTML(s.name)} <span class="text-[11px] font-normal t-muted">${s.positions.length} 張</span></div>
+                          <div class="text-[11px] t-muted truncate mt-0.5">${escapeHTML(s.positions.join(' · '))}</div>
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-end gap-1.5 pt-2" style="border-top:1px solid var(--line);">
+                        <button type="button" data-action="delete-custom-spread" data-id="${s.id}" class="btn-text text-[12px] t-rev">刪除</button>
+                        <button type="button" data-action="edit-custom-spread" data-id="${s.id}" class="btn-pill min-h-[28px] text-[11.5px]">編輯</button>
+                        <button type="button" data-action="use-spread-now" data-id="${s.id}" class="btn-pill solid min-h-[28px] text-[11.5px]">選用</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </section>
+
+                <section class="space-y-2">
+                  <div class="text-[11.5px] font-medium t-muted px-1">預設牌陣（${BUILTIN_SPREADS.length}）</div>
+                  <div class="surface-box overflow-hidden">
+                    ${BUILTIN_SPREADS.map(s => `
+                      <div class="history-row" style="cursor:default;">
+                        <div class="p-1 rounded-lg flex-shrink-0" style="background:var(--elev-2);">${renderSpreadThumbnail(s, false)}</div>
+                        <div class="min-w-0 flex-1">
+                          <div class="text-[13.5px] font-medium t-ink">${escapeHTML(s.name)} <span class="text-[11px] font-normal t-muted">${s.positions.length} 張</span></div>
+                          <div class="text-[11px] t-muted truncate mt-0.5">${escapeHTML(s.positions.join(' · '))}</div>
+                        </div>
+                        <button type="button" data-action="use-spread-now" data-id="${s.id}" class="btn-pill min-h-[28px] text-[11.5px]">選用</button>
+                      </div>
+                    `).join('')}
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* 3. Card Zoom Sheet */
+      if (state.sheet.type === 'card') {
+        const card = CARD_BY_ID[state.sheet.cardId];
+        const rev = state.sheet.reversed;
+        root.innerHTML = `
+          <div class="sheet-backdrop" data-action="close-sheet-bg">
+            <div class="sheet-panel">
+              <div class="sheet-handle"></div>
+              <div class="px-5 pb-10 pt-1 overflow-y-auto no-scrollbar space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-[12px] t-muted">${state.sheet.pos ? `牌位：${escapeHTML(state.sheet.pos)}` : '牌面詳情'}</span>
+                  <button type="button" data-action="close-sheet" class="btn-pill">關閉</button>
+                </div>
+
+                <div class="w-[186px] mx-auto aspect-[200/351] rounded-xl overflow-hidden shadow-lg relative">
+                  <img src="${getCardImgSrc(card.id)}" alt="${escapeHTML(card.zh)}" class="card-img ${rev ? 'reversed' : ''}" />
+                  ${rev ? `<span class="rev-badge" style="font-size:11px;padding:3px 7px;top:8px;right:8px;">逆位</span>` : ''}
+                </div>
+
+                <div class="text-center space-y-1">
+                  <div class="text-[20px] font-semibold t-ink flex items-center justify-center gap-2">
+                    <span>${escapeHTML(card.zh)}</span>
+                    <span class="text-[12px] font-medium px-2 py-0.5 rounded-full" style="background:${rev ? 'var(--rev-soft)' : 'var(--elev-2)'};color:${rev ? 'var(--rev)' : 'var(--ink-soft)'};">${rev ? '逆位' : '正位'}</span>
+                  </div>
+                  <div class="text-[12px] t-muted">${escapeHTML(card.en)} · ${card.arcana === 'major' ? '大阿爾克那' : '小阿爾克那'} · ${card.el}元素</div>
+                </div>
+
+                <div class="surface-box p-4 space-y-3 text-[13px]">
+                  <div>
+                    <div class="text-[11px] ${!rev ? 't-ink font-semibold' : 't-muted'}">正位關鍵詞</div>
+                    <div class="t-soft mt-1">${escapeHTML(card.up)}</div>
+                  </div>
+                  <div class="pt-2.5" style="border-top:1px solid var(--line);">
+                    <div class="text-[11px] ${rev ? 't-rev font-semibold' : 't-muted'}">逆位關鍵詞</div>
+                    <div class="t-soft mt-1">${escapeHTML(card.rev)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* 4. Custom Spread Editor Sheet */
+      if (state.sheet.type === 'spreadEditor') {
+        const draft = state.sheet.draft;
+        const previewSpread = { positions: draft.positions, layout: draft.layout };
+        root.innerHTML = `
+          <div class="sheet-backdrop" data-action="close-sheet-bg">
+            <div class="sheet-panel">
+              <div class="sheet-handle"></div>
+              <div class="px-5 pt-1 pb-3 flex items-center justify-between" style="border-bottom:1px solid var(--line);">
+                <h3 class="text-[16px] font-semibold t-ink m-0">${draft.id ? '編輯自訂牌陣' : '新增自訂牌陣'}</h3>
+                <button type="button" data-action="close-sheet" class="btn-text">取消</button>
+              </div>
+              <div class="px-5 py-4 overflow-y-auto no-scrollbar space-y-4">
+                <div class="space-y-1.5">
+                  <label class="text-[12px] t-muted">牌陣名稱</label>
+                  <input id="editorSpreadName" type="text" class="modern-input" value="${escapeHTML(draft.name)}" placeholder="例如：每月檢視五張" />
+                </div>
+
+                <div class="surface-box p-3.5 flex items-center justify-between gap-3">
+                  <div class="space-y-1.5">
+                    <div class="text-[12px] t-muted">張數（1–15 張）</div>
+                    <div class="flex items-center gap-3">
+                      <button type="button" data-action="editor-count-delta" data-delta="-1" ${draft.positions.length <= 1 ? 'disabled' : ''} class="btn-secondary w-9 min-h-[34px] rounded-xl text-base">−</button>
+                      <span class="text-[17px] font-semibold t-ink w-6 text-center">${draft.positions.length}</span>
+                      <button type="button" data-action="editor-count-delta" data-delta="1" ${draft.positions.length >= 15 ? 'disabled' : ''} class="btn-secondary w-9 min-h-[34px] rounded-xl text-base">+</button>
+                    </div>
+                  </div>
+                  <div class="p-2 rounded-xl" style="background:var(--elev-2);">
+                    ${renderSpreadThumbnail(previewSpread, true)}
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="text-[12px] t-muted">牌位名稱（留空將預設為「第 N 張」）</div>
+                  <div class="grid grid-cols-2 gap-2">
+                    ${draft.positions.map((pos, idx) => `
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] t-dim w-4 text-right">${idx + 1}</span>
+                        <input type="text" data-editor-pos="${idx}" class="modern-input py-2 px-3 rounded-xl text-[13px]" value="${escapeHTML(pos)}" placeholder="第${idx + 1}張" />
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+              <div class="px-5 py-3.5" style="border-top:1px solid var(--line);background:var(--sheet-bg);">
+                <button type="button" data-action="save-custom-spread" class="btn-primary w-full min-h-[46px] text-[14px]">儲存牌陣</button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* 5. History Record Detail Sheet */
+      if (state.sheet.type === 'historyDetail') {
+        const rec = state.history.find(h => h.id === state.sheet.id);
+        if (!rec) { state.sheet = null; root.innerHTML = ''; return; }
+        const fmt = state.sheet.fmt || 'markdown';
+        const incP = state.sheet.includePrompt !== false;
+        const pseudoSpread = { name: rec.spreadName, layout: rec.layout || 'grid', positions: rec.positions };
+        const exportStr = buildExportText(rec, fmt, incP);
+
+        root.innerHTML = `
+          <div class="sheet-backdrop" data-action="close-sheet-bg">
+            <div class="sheet-panel">
+              <div class="sheet-handle"></div>
+              <div class="px-5 pt-1 pb-3 flex items-center justify-between gap-2" style="border-bottom:1px solid var(--line);">
+                <div class="min-w-0">
+                  <div class="text-[16px] font-semibold t-ink truncate">${escapeHTML(rec.spreadName)}</div>
+                  <div class="text-[11px] t-muted mt-0.5">${escapeHTML(rec.createdAt)}</div>
+                </div>
+                <button type="button" data-action="close-sheet" class="btn-pill">返回</button>
+              </div>
+
+              <div class="px-4 py-4 pb-9 overflow-y-auto no-scrollbar space-y-4">
+                ${rec.question ? `
+                  <div class="px-3.5 py-2.5 rounded-2xl surface-box text-[13px] t-soft">
+                    ${escapeHTML(rec.question)}
+                  </div>
+                ` : ''}
+
+                <div class="surface-box p-3.5">
+                  ${renderSpreadGrid({ spread: pseudoSpread, slots: rec.cards, mode: 'history' })}
+                </div>
+
+                <div class="surface-box p-3.5 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[13px] font-medium t-ink">回顧筆記</span>
+                    <button type="button" data-action="save-history-note" data-id="${rec.id}" class="btn-pill min-h-[26px] text-[11px]">儲存</button>
+                  </div>
+                  <textarea id="historyDetailNote" rows="2" class="modern-input rounded-xl py-2 px-3 text-[13px] resize-none" placeholder="可在此補充後續驗證結果或心得…">${escapeHTML(rec.note || '')}</textarea>
+                </div>
+
+                <div class="surface-box p-3.5 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[13px] font-medium t-ink whitespace-nowrap">匯出內容</span>
+                    <div class="ios-seg">
+                      <button type="button" data-action="set-sheet-fmt" data-val="plain" class="ios-seg-btn ${fmt === 'plain' ? 'active' : ''}">純文字</button>
+                      <button type="button" data-action="set-sheet-fmt" data-val="markdown" class="ios-seg-btn ${fmt === 'markdown' ? 'active' : ''}">Markdown</button>
+                    </div>
+                  </div>
+                  ${fmt === 'markdown' ? `
+                    <div class="flex items-center justify-between text-[12px] t-muted">
+                      <span>附帶 AI 解牌指引（Prompt）</span>
+                      <button type="button" data-action="toggle-sheet-prompt" class="btn-pill min-h-[26px] text-[11px] ${incP ? 'solid' : ''}">${incP ? '已啟用' : '未啟用'}</button>
+                    </div>
+                  ` : ''}
+                  <pre class="export-box">${escapeHTML(exportStr)}</pre>
+                  <div class="flex gap-2">
+                    <button type="button" data-action="copy-history-record" data-id="${rec.id}" class="btn-primary flex-1 min-h-[42px] text-[13px]">複製此紀錄</button>
+                    <button type="button" data-action="delete-history-record" data-id="${rec.id}" class="btn-secondary px-4 min-h-[42px] text-[13px] t-rev">刪除</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderScreen() {
+      applyTheme();
+      const container = document.getElementById('appScroll');
+      if (state.step === 'setup') container.innerHTML = renderSetupView();
+      else if (state.step === 'draw') container.innerHTML = renderDrawView();
+      else container.innerHTML = renderRevealView();
+      renderBottomSheet();
+      bindInputListeners();
+    }
+
+    /* =========================================================================
+       7. INCREMENTAL EVENT HANDLERS
+       ========================================================================= */
+    function bindInputListeners() {
+      const qInput = document.getElementById('questionInput');
+      if (qInput) qInput.oninput = e => { state.question = e.target.value; };
+
+      const hSearch = document.getElementById('historySearchInput');
+      if (hSearch) {
+        hSearch.oninput = e => {
+          state.historySearch = e.target.value;
+          const list = document.getElementById('historyListContainer');
+          if (list) list.innerHTML = renderCompactHistoryRowsHTML();
+        };
+      }
+
+      const edName = document.getElementById('editorSpreadName');
+      if (edName && state.sheet?.type === 'spreadEditor') {
+        edName.oninput = e => { state.sheet.draft.name = e.target.value; };
+      }
+      document.querySelectorAll('[data-editor-pos]').forEach(inp => {
+        inp.oninput = e => {
+          const i = Number(e.target.dataset.editorPos);
+          if (state.sheet?.type === 'spreadEditor') state.sheet.draft.positions[i] = e.target.value;
+        };
+      });
+    }
+
+    function refreshRevealExportInPlace() {
+      const rec = state.history.find(h => h.id === state.currentRecordId);
+      const pre = document.getElementById('revealExportPre');
+      if (rec && pre) pre.textContent = buildExportText(rec, state.exportFmt, state.includePrompt);
+
+      document.querySelectorAll('#exportFmtBtns button').forEach(b => b.classList.toggle('active', b.dataset.val === state.exportFmt));
+      const row = document.getElementById('promptToggleRow');
+      if (row) {
+        row.classList.toggle('flex', state.exportFmt === 'markdown');
+        row.classList.toggle('hidden', state.exportFmt !== 'markdown');
+      }
+      const pBtn = document.getElementById('togglePromptBtn');
+      if (pBtn) {
+        pBtn.textContent = state.includePrompt ? '已啟用' : '未啟用';
+        pBtn.className = `btn-pill text-[11px] ${state.includePrompt ? 'solid' : ''}`;
+      }
+      const cpBtn = document.getElementById('copyCurrentBtn');
+      if (cpBtn) cpBtn.textContent = '複製結果';
+    }
+
+    document.getElementById('phoneFrame').addEventListener('click', async e => {
+      const target = e.target.closest('[data-action]');
+      if (!target) return;
+      const action = target.dataset.action;
+
+      switch (action) {
+        case 'toggle-theme':
+          state.theme = state.theme === 'light' ? 'dark' : 'light';
+          persistPrefs();
+          renderScreen();
+          break;
+
+        case 'pick-spread': {
+          state.spreadId = target.dataset.id;
+          persistPrefs();
+          const carousel = document.getElementById('spreadCarousel');
+          if (carousel) {
+            carousel.querySelectorAll('.spread-card').forEach(btn => {
+              btn.classList.toggle('active', btn.dataset.id === state.spreadId);
+            });
+          }
+          const preview = document.getElementById('setupSpreadPreview');
+          if (preview) preview.innerHTML = renderSpreadPositionLine(getCurrentSpread());
+          break;
+        }
+
+        case 'start-draw':
+          startDrawing();
+          break;
+
+        case 'restart-setup':
+          state.step = 'setup';
+          document.getElementById('appScroll').scrollTop = 0;
+          renderScreen();
+          break;
+
+        case 'select-slot': {
+          const idx = Number(target.dataset.idx);
+          if (state.slots[idx] === null) {
+            state.targetSlot = idx;
+            updateDrawUIInPlace();
+          }
+          break;
+        }
+
+        case 'shuffle-deck':
+          shuffleDeckAnimated();
+          break;
+
+        case 'pick-fan-card':
+          pickFanCard(Number(target.dataset.idx));
+          break;
+
+        case 'draw-remaining':
+          drawRemainingRandom();
+          break;
+
+        case 'undo-draw':
+          undoLastDraw();
+          break;
+
+        case 'reselect-slot':
+          reselectSlot(Number(target.dataset.idx));
+          break;
+
+        case 'reveal-all':
+          revealAllCards();
+          break;
+
+        case 'set-reveal-view':
+          state.revealViewMode = target.dataset.val;
+          renderScreen();
+          break;
+
+        case 'set-export-fmt':
+          state.exportFmt = target.dataset.val;
+          state.copied = false;
+          persistPrefs();
+          refreshRevealExportInPlace();
+          break;
+
+        case 'toggle-md-prompt':
+          state.includePrompt = !state.includePrompt;
+          state.copied = false;
+          persistPrefs();
+          refreshRevealExportInPlace();
+          break;
+
+        case 'copy-current': {
+          const rec = state.history.find(h => h.id === state.currentRecordId);
+          if (rec) {
+            await copyTextSafe(buildExportText(rec, state.exportFmt, state.includePrompt));
+            state.copied = true;
+            const cpBtn = document.getElementById('copyCurrentBtn');
+            if (cpBtn) cpBtn.textContent = '已複製';
+            showToast('已複製到剪貼簿');
+          }
+          break;
+        }
+
+        case 'inspect-card': {
+          const cardId = Number(target.dataset.cardId);
+          const reversed = target.dataset.reversed === '1';
+          const pos = target.dataset.pos || '';
+          const prevSheet = state.sheet && state.sheet.type === 'historyDetail' ? state.sheet : null;
+          state.sheet = { type: 'card', cardId, reversed, pos, returnTo: prevSheet };
+          renderBottomSheet();
+          break;
+        }
+
+        case 'open-history-sheet':
+          state.historySearch = '';
+          state.sheet = { type: 'history' };
+          renderBottomSheet();
+          bindInputListeners();
+          break;
+
+        case 'open-spreads-sheet':
+          state.sheet = { type: 'spreads' };
+          renderBottomSheet();
+          break;
+
+        case 'close-sheet-bg':
+          if (e.target !== target) return;
+        case 'close-sheet':
+          state.sheet = state.sheet?.returnTo || null;
+          renderBottomSheet();
+          bindInputListeners();
+          break;
+
+        /* Custom Spreads */
+        case 'open-new-spread': {
+          const prev = state.sheet?.type === 'spreads' ? state.sheet : null;
+          state.sheet = {
+            type: 'spreadEditor',
+            returnTo: prev,
+            draft: { id: null, name: '', layout: 'grid', positions: ['', '', ''] }
+          };
+          renderBottomSheet();
+          bindInputListeners();
+          break;
+        }
+
+        case 'edit-custom-spread': {
+          const found = state.customSpreads.find(s => s.id === target.dataset.id);
+          if (!found) return;
+          state.sheet = {
+            type: 'spreadEditor',
+            returnTo: { type: 'spreads' },
+            draft: { id: found.id, name: found.name, layout: found.layout || 'grid', positions: [...found.positions] }
+          };
+          renderBottomSheet();
+          bindInputListeners();
+          break;
+        }
+
+        case 'editor-count-delta': {
+          if (state.sheet?.type !== 'spreadEditor') return;
+          const pos = state.sheet.draft.positions;
+          const nextLen = Math.max(1, Math.min(15, pos.length + Number(target.dataset.delta)));
+          while (pos.length < nextLen) pos.push('');
+          while (pos.length > nextLen) pos.pop();
+          renderBottomSheet();
+          bindInputListeners();
+          break;
+        }
+
+        case 'save-custom-spread': {
+          if (state.sheet?.type !== 'spreadEditor') return;
+          const draft = state.sheet.draft;
+          const cleanName = draft.name.trim();
+          if (!cleanName) { showToast('請輸入牌陣名稱'); return; }
+          const cleanPositions = draft.positions.map((p, i) => p.trim() || `第${i + 1}張`);
+          if (draft.id) {
+            state.customSpreads = state.customSpreads.map(s =>
+              s.id === draft.id ? { ...s, name: cleanName, positions: cleanPositions } : s
+            );
+            showToast(`已更新「${cleanName}」`);
+          } else {
+            const newId = 'custom_' + Date.now();
+            state.customSpreads = [
+              { id: newId, name: cleanName, layout: 'grid', builtin: false, positions: cleanPositions },
+              ...state.customSpreads
+            ];
+            state.spreadId = newId;
+            persistPrefs();
+            showToast(`已新增「${cleanName}」`);
+          }
+          saveJSON(STORAGE_SPREADS_KEY, state.customSpreads);
+          state.sheet = state.sheet.returnTo || null;
+          renderScreen();
+          break;
+        }
+
+        case 'delete-custom-spread': {
+          const id = target.dataset.id;
+          state.customSpreads = state.customSpreads.filter(s => s.id !== id);
+          saveJSON(STORAGE_SPREADS_KEY, state.customSpreads);
+          if (state.spreadId === id) { state.spreadId = 'three'; persistPrefs(); }
+          showToast('已刪除自訂牌陣');
+          renderScreen();
+          break;
+        }
+
+        case 'use-spread-now':
+          state.spreadId = target.dataset.id;
+          persistPrefs();
+          state.step = 'setup';
+          state.sheet = null;
+          document.getElementById('appScroll').scrollTop = 0;
+          renderScreen();
+          showToast(`已選用「${getCurrentSpread().name}」`);
+          break;
+
+        /* History Detail */
+        case 'open-history-detail':
+          state.sheet = { type: 'historyDetail', id: target.dataset.id, fmt: 'markdown', includePrompt: true, returnTo: { type: 'history' } };
+          renderBottomSheet();
+          break;
+
+        case 'set-sheet-fmt':
+          if (state.sheet?.type === 'historyDetail') {
+            state.sheet.fmt = target.dataset.val;
+            renderBottomSheet();
+          }
+          break;
+
+        case 'toggle-sheet-prompt':
+          if (state.sheet?.type === 'historyDetail') {
+            state.sheet.includePrompt = !(state.sheet.includePrompt !== false);
+            renderBottomSheet();
+          }
+          break;
+
+        case 'save-history-note': {
+          const rec = state.history.find(h => h.id === target.dataset.id);
+          const ta = document.getElementById('historyDetailNote');
+          if (rec && ta) {
+            rec.note = ta.value;
+            saveJSON(STORAGE_HISTORY_KEY, state.history);
+            showToast('已儲存筆記');
+            renderBottomSheet();
+          }
+          break;
+        }
+
+        case 'copy-history-record': {
+          const rec = state.history.find(h => h.id === target.dataset.id);
+          if (rec) {
+            await copyTextSafe(buildExportText(rec, state.sheet?.fmt || 'markdown', state.sheet?.includePrompt !== false));
+            showToast('已複製紀錄');
+          }
+          break;
+        }
+
+        case 'delete-history-record': {
+          state.history = state.history.filter(h => h.id !== target.dataset.id);
+          saveJSON(STORAGE_HISTORY_KEY, state.history);
+          state.sheet = { type: 'history' };
+          showToast('已刪除該筆紀錄');
+          renderScreen();
+          break;
+        }
+      }
+    });
+
+    function updateClock() {
+      const now = new Date();
+      const el = document.getElementById('statusClock');
+      if (el) el.textContent = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+    renderScreen();
+  </script>
+</body>
+</html>
