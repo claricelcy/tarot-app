@@ -1,6 +1,6 @@
 # 塔羅抽牌
 
-專為 iPhone 14 Pro 比例設計的極簡塔羅抽牌與紀錄工具（支援離線使用與加入主畫面）。
+極簡塔羅抽牌與紀錄工具（支援離線使用與加入主畫面）。
 
 ## 在 iPhone 安裝為 App
 1. 使用 **Safari** 開啟網站連結：`https://claricelcy.github.io/tarot-app/`
